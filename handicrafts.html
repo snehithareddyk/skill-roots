@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Gallery</title>
+    <style>
+        *,
+        *:before,
+        *:after{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        nav{
+            width: 100%;
+            display: flex;
+            z-index: 5;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #002147;
+            position: fixed;
+            top: 0;
+            padding: 25px 35px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 20px 30px rgb(193, 193, 197);
+        }
+        ul{
+            list-style: none;
+        }
+        li{
+            display: inline-block;
+        }
+        li a{
+            margin-left: 40px ;
+        }
+        nav a{
+            color: #FFFFF0;
+            letter-spacing: 1px;
+            text-decoration: none;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+        
+
+        header {
+            color: #002147;
+            text-align: center;
+            margin-top: 90px;
+            padding: 1rem;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .video-card video {
+            width: 100%;
+            height: auto;
+        }
+
+        .video-card .details {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .video-card .details h3 {
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #002147;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#">SkillRoots.</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobportal.html">Jobs</a></li>
+            <li><a href="#container3">About</a></li>
+            <li><a href="login1.html">Contact</a></li>
+
+        </ul>
+    </nav>
+    <header>
+        <h1>Master yourself in Handicrafts</h1>
+        <p>Explore various kinds techniques and skills!</p>
+    </header>
+
+    <div class="container" id="videoContainer">
+        <!-- Video cards will be dynamically added here -->
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Video Gallery. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const videos = [
+    { type: "youtube", title: "Handicrafs in India", src: "https://www.youtube.com/embed/6d0n1G-vcRM?si=yNP1VwG_nmUvBm5b" },
+    { type: "youtube", title: "Hacks and tricks", src: "https://www.youtube.com/embed/FlM4t5FYqN4?si=_pSnQevl4Mw4RuAW" },
+    { type: "youtube", title: "Amazing Nature on YouTube", src: "https://www.youtube.com/embed/Xs2hAWuPmSg?si=kN7DXsAwRQsxGbjA" },
+    { type: "youtube", title: "Bamboo Crafts", src: "https://www.youtube.com/embed/OFRVQW03ADs?si=lvv19k0urTIMgrrM" },
+    { type: "youtube", title: "Wall Hanging Crafts", src: "https://www.youtube.com/embed/sy-85KTI9kE?si=pkjFn-vNzIwyR3FL" },
+
+    { type: "youtube", title: "Pottery ", src: "https://www.youtube.com/embed/C3tQ17flfLc?si=tHk47suGBpPbX5h8" },
+    { type: "youtube", title: "Handmade pots", src: "https://www.youtube.com/embed/gAzaeA-ifNE?si=4abqTKptBSMzdUFx" },
+    { type: "youtube", title: "Ceramics and stoneware making", src: "https://www.youtube.com/embed/U64bLz4EWRI?si=zpVAIJNvwhbcRInP" },
+    { type: "youtube", title: "Basket making", src: "https://www.youtube.com/embed/-WPRaZ_SO9E?si=Bj1V_qNju7tNKNBL" },
+    { type: "youtube", title: "Learn Web Development", src: "https://www.youtube.com/embed/NnEUTYwTwI8?si=HKQiy8b0JDRYD_Lq" },
+    { type: "youtube", title: "Pottery with clay", src: "https://www.youtube.com/embed/Y0yI9HDUYEc?si=96OMPi7L4_Z2M7LJ" }
+    
+];
+
+const videoContainer = document.getElementById('videoContainer');
+
+videos.forEach(video => {
+    const videoCard = document.createElement('div');
+    videoCard.className = 'video-card';
+
+    if (video.type === "local") {
+        videoCard.innerHTML = `
+            <video controls>
+                <source src="${video.src}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="details">
+                <h3>${video.title}</h3>
+            </div>
+        `;
+    } else if (video.type === "youtube") {
+        videoCard.innerHTML = `
+            <iframe
+                src="${video.src}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                style="width: 100%; height: 200px;">
+            </iframe>
+            <div class="details">
+                <h3>${video.title}</h3>
+            </div>
+        `;
+    }
+
+    videoContainer.appendChild(videoCard);
+});
+
+    </script>
+</body>
+</html>

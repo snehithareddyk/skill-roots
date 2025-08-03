@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Gallery</title>
+    <style>
+        *,
+        *:before,
+        *:after{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        nav{
+            width: 100%;
+            display: flex;
+            z-index: 5;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #002147;
+            position: fixed;
+            top: 0;
+            padding: 25px 35px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 20px 30px rgb(193, 193, 197);
+        }
+        ul{
+            list-style: none;
+        }
+        li{
+            display: inline-block;
+        }
+        li a{
+            margin-left: 40px ;
+        }
+        nav a{
+            color: #FFFFF0;
+            letter-spacing: 1px;
+            text-decoration: none;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+        
+
+        header {
+            color: #002147;
+            text-align: center;
+            margin-top: 90px;
+            padding: 1rem;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .video-card video {
+            width: 100%;
+            height: auto;
+        }
+
+        .video-card .details {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .video-card .details h3 {
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #002147;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#">SkillRoots.</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobportal.html">Jobs</a></li>
+            <li><a href="#container3">About</a></li>
+            <li><a href="login1.html">Contact</a></li>
+
+        </ul>
+    </nav>
+    <header>
+        <h1>Master yourself in Tailoring</h1>
+        <p>Explore various kinds techniques and skills!</p>
+    </header>
+
+    <div class="container" id="videoContainer">
+        <!-- Video cards will be dynamically added here -->
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Video Gallery. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const videos = [
+    { type: "youtube", title: "Crochet Making", src: "https://www.youtube.com/embed/SUSxuhVcDeE?si=ePD6OVlZflsh9B9X" },
+    { type: "youtube", title: "Embroidery Stitches types", src: "https://www.youtube.com/embed/QBQ_a0WrE3Y?si=VNWKbycTRbP7dP5m" },
+    { type: "youtube", title: "Sewing tricks and tips", src: "https://www.youtube.com/embed/Hg_1z_AuFWc?si=WWBGai95OHelri4A" },
+    { type: "youtube", title: "Learn tailoring for beginners", src: "https://www.youtube.com/embed/Pa44DPXsmtQ?si=Xn0hsMYU9CsN-U1B" },
+    { type: "youtube", title: "Stitching a shirt", src: "https://www.youtube.com/embed/g7AA-gfAKes?si=waZI7nO-AA1woQ2R" },
+    { type: "youtube", title: "Sewing mistakes", src: "https://www.youtube.com/embed/NGl0zUQ8AcM?si=CfdtImp0Nshq7cZa" },
+    { type: "youtube", title: "Sewing with hand", src: "https://www.youtube.com/embed/Vva2h5oSYK8?si=bvW_v-YimDWyHOMn" },
+    { type: "youtube", title: "How to sew for beginners", src: "https://www.youtube.com/embed/97jPDLIswtM?si=WR3Ny0e6yoOut4j5" },
+    { type: "youtube", title: "Basic Embroidery Stitches", src: "https://www.youtube.com/embed/hVw1WVacVZo?si=Z7-6XqF8Mmjo0oWG" },
+    { type: "youtube", title: "Hemming tutorial", src: "https://www.youtube.com/embed/lk6k9JJQe0s?si=wzwQOCHVNEDKp0gx" }
+
+];
+
+const videoContainer = document.getElementById('videoContainer');
+
+videos.forEach(video => {
+    const videoCard = document.createElement('div');
+    videoCard.className = 'video-card';
+
+    if (video.type === "local") {
+        videoCard.innerHTML = `
+            <video controls>
+                <source src="${video.src}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="details">
+                <h3>${video.title}</h3>
+            </div>
+        `;
+    } else if (video.type === "youtube") {
+        videoCard.innerHTML = `
+            <iframe
+                src="${video.src}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                style="width: 100%; height: 200px;">
+            </iframe>
+            <div class="details">
+                <h3>${video.title}</h3>
+            </div>
+        `;
+    }
+
+    videoContainer.appendChild(videoCard);
+});
+
+    </script>
+</body>
+</html>

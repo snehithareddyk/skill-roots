@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Village Job Portal</title>
+  <style>
+    /* General Styling */
+    *,
+    *:before,
+    *:after {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    nav {
+        width: 100%;
+        display: flex;
+        z-index: 5;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #002147;
+        position: fixed;
+        top: 0;
+        padding: 25px 35px;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 20px 30px rgb(193, 193, 197);
+    }
+
+    ul {
+        list-style: none;
+    }
+
+    li {
+        display: inline-block;
+    }
+
+    li a {
+        margin-left: 40px;
+    }
+
+    nav a {
+        color: #FFFFF0;
+        letter-spacing: 1px;
+        text-decoration: none;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    header {
+        color: rgb(16, 48, 144);
+        margin-top: 90px;
+        padding: 1rem;
+        text-align: center;
+        font-family: 'Oswald', sans-serif;
+    }
+
+    .filter-section {
+        display: flex;
+        justify-content: flex-start;
+        gap: 20px;
+        padding: 1rem 8rem;
+        background-color: #fff;
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+    }
+
+    .filter-section select,.filter-section button {
+        padding: 0.5rem 1.5rem;
+        font-size: 1rem;
+        background-color: transparent;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    .filter-section button:hover{
+      transform: scaleY(1.1);
+    }
+
+    .job-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        justify-content: center;
+    }
+
+    .job-card {
+        background: white;
+        width: 300px;
+        border-radius: 10px;
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .job-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .job-card h3 {
+        color: #002147;
+        font-family: 'Oswald', sans-serif;
+        margin: 0 0 0.5rem;
+    }
+
+    .job-card p {
+        color: #555;
+        margin: 0.5rem 0;
+    }
+
+    .job-card button {
+      background-color: rgb(44, 68, 140); /* Navy blue */
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      font-size: 1rem;
+      font-family: Arial, sans-serif;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    
+    .job-card button:hover {
+      background-color: #0044cc; /* Lighter blue on hover */
+      transform: scale(1.05); /* Slight zoom effect */
+    }
+    
+    .job-card button:active {
+      background-color: #001a66; /* Darker blue on click */
+      transform: scale(0.95); /* Pressed effect */
+    }
+    
+
+    /* Modal Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+    }
+
+    .modal-content {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        width: 80%;
+        max-width: 500px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        text-align: left;
+    }
+
+    .modal-content h2 {
+        color: #002147;
+        margin-bottom: 10px;
+    }
+
+    .modal-content p {
+        color: #555;
+        
+        letter-spacing: 1px;
+        margin-top: 10px ;
+    }
+
+    .modal-close {
+        background-color: #002147;
+        color: white;
+        border: none;
+        font-size: 15px;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#">SkillRoots.</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="jobportal.html">Jobs</a></li>
+      <li><a href="#container1">About</a></li>
+      <li><a href="#container3">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Find Employment !</h1>
+  </header>
+
+  <div class="filter-section">
+    <select id="jobTypeFilter">
+      <option value="">All Types</option>
+      <option value="Agriculture">Agriculture</option>
+      <option value="Construction">Construction</option>
+      <option value="Teaching">Teaching</option>
+      <option value="Services">Services</option>
+    </select>
+    <select id="jobLocationFilter">
+      <option value="">All Locations</option>
+      <option value="Nambur">Nambur</option>
+      <option value="Venigandla">Venigandla</option>
+      <option value="Uppalapadu">Uppalapadu</option>
+    </select>
+    <button onclick="applyFilters()">Filter Jobs</button>
+  </div>
+
+  <div class="job-container" id="jobContainer"></div>
+
+  <!-- Modal -->
+  <div class="modal" id="jobModal">
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <p><strong>Type:</strong> <span id="modalType"></span></p>
+      <p><strong>Location:</strong> <span id="modalLocation"></span></p>
+      <p><strong>Contact:</strong><span id="modalContact"></span></p>
+      <button class="modal-close" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const jobs = [
+    { title: "Farm Worker", type: "Agriculture", location: "Nambur",contact: " +91 8756745793", description: "Assist with planting, watering, and harvesting crops, as well as general farm maintenance" },
+    { title: "Primary School Teacher", type: "Teaching", location: "Venigandla",contact:" +91 7685356784", description: "Educate and mentor primary school children, focusing on basic subjects such as math, reading, and writing." },
+    { title: "Construction Laborer", type: "Construction", location: "Uppalapadu",contact:" +91 9987456789", description: "Support construction activities by carrying materials, preparing sites, and assisting skilled workers." },
+    { title: "Livestock Caretaker", type: "Agriculture", location: "Venigandla",contact:" +91 8976234456", description: "Feed, water, and monitor the health of farm animals while maintaining their living environments." },
+    { title: "Carpenter", type: "Construction", location: "Venigandla",contact:" +91 8865376589",  description: "Design, build, and repair wooden structures, furniture, and fixtures." },
+    { title: "Social Worker", type: "Construction", location: "Uppalapadu",contact:" +91 9356734578",  description: "Provide support and resources to individuals and families in need, focusing on community development and welfare." },
+    { title: "Seed Supplier", type: "Agriculture", location: "Nambur",contact:" +91 9876546784",  description: "Distribute high-quality seeds and provide advice on planting techniques and crop improvement." },
+    { title: "Tailor", type: "Services", location: "Venigandla",contact:" +91 9856745367",  description: "Create, alter, and repair clothing and other fabric-based products." },
+    { title: "Plumber", type: "Construction", location: "Venigandla",contact:" +91 8796765435",  description: "Install and repair plumbing systems, including pipes, faucets, and drainage systems." },
+    { title: "Daily Wage Laborer", type: "Construction", location: "Nambur",contact:" +91 8876597645",  description: "Perform various physical tasks on a day-to-day basis, including site cleaning, loading, and unloading." },
+    { title: "Cultural Event Manager", type: "Services", location: "Venigandla",contact:" +91 7867543987",  description: "Plan, organize, and execute cultural events and activities in the community." },
+    { title: "Internet Service Provider", type: "Services", location: "Uppalapadu",contact:" +91 9889786765",  description: "Set up and maintain internet connections and provide technical support to users." },
+    { title: "Building Contractor", type: "Construction", location: "Uppalapadu",contact:" +91 9987898767",  description: "Manage construction projects, oversee workers, and ensure the timely completion of building tasks." },
+    { title: "Handicraft Seller", type: "Services", location: "Nambur",contact:" +91 7878656787",  description: "Create and sell handmade crafts and goods, promoting local artistry." },
+    { title: "Shopkeeper", type: "Services", location: "Venigandla",contact:" +91 89965745687",  description: "Manage a retail store, handle customer transactions, and maintain inventory." },
+    { title: "English Teacher", type: "Teaching", location: "Nambur",contact:" +91 99556764575",  description: "Teach English language skills, including reading, writing, and speaking, to students of varying levels." }
+
+    ];
+
+    const jobContainer = document.getElementById("jobContainer");
+    const modal = document.getElementById("jobModal");
+
+    function openModal(job) {
+      document.getElementById("modalTitle").textContent = job.title;
+      document.getElementById("modalDescription").textContent = job.description;
+      document.getElementById("modalType").textContent = job.type;
+      document.getElementById("modalLocation").textContent = job.location;
+      document.getElementById("modalContact").textContent= job.contact;
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    function loadJobs(filterType = "", filterLocation = "") {
+      jobContainer.innerHTML = "";
+      const filteredJobs = jobs.filter(job => {
+        return (filterType === "" || job.type === filterType) &&
+               (filterLocation === "" || job.location === filterLocation);
+      });
+
+      if (filteredJobs.length === 0) {
+        jobContainer.innerHTML = `<p class="no-jobs">No jobs found matching the criteria.</p>`;
+        return;
+      }
+
+      filteredJobs.forEach(job => {
+        const jobCard = document.createElement("div");
+        jobCard.className = "job-card";
+        jobCard.innerHTML = `
+          <h3>${job.title}</h3>
+          <p><strong>Type:</strong> ${job.type}</p>
+          <p><strong>Location:</strong> ${job.location}</p>
+          <button onclick='openModal(${JSON.stringify(job)})'>Details</button>
+        `;
+        jobContainer.appendChild(jobCard);
+      });
+    }
+
+    function applyFilters() {
+      const jobType = document.getElementById("jobTypeFilter").value;
+      const jobLocation = document.getElementById("jobLocationFilter").value;
+      loadJobs(jobType, jobLocation);
+    }
+
+    loadJobs();
+  </script>
+</body>
+</html>
